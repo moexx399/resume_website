@@ -296,6 +296,11 @@ figcaption {
     color: var(--muted);
 }
 
+main figure {
+    padding-left: 1.15rem;
+    border-left: 3px solid var(--line);
+}
+
 footer {
     padding-block: 2.5rem;
     color: var(--muted);
@@ -345,7 +350,7 @@ footer {
 
 @page {
     size: letter;
-    margin: 0.5in 0.6in;
+    margin: 0.4in 0.5in;
 }
 
 @media print {
@@ -354,7 +359,7 @@ footer {
     }
 
     body {
-        line-height: 1.24;
+        line-height: 1.15;
         /* Keep "fi" as two letters, so text copied from the PDF is correct. */
         font-variant-ligatures: none;
     }
@@ -395,12 +400,12 @@ footer {
     }
 
     section {
-        margin-top: 7pt;
+        margin-top: 5pt;
     }
 
     h2 {
-        margin-bottom: 3pt;
-        padding-top: 4pt;
+        margin-bottom: 2pt;
+        padding-top: 3pt;
         font-size: 12pt;
         break-after: avoid;
     }
@@ -426,7 +431,7 @@ footer {
 
     article + article,
     p + article {
-        margin-top: 5pt;
+        margin-top: 3pt;
     }
 
     article ul {
