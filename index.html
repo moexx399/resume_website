@@ -33,24 +33,24 @@
                 alt="Brandon A. Moe" />
             <div class="profile-content float-left">
                 <h1 class="name">Brandon A. Moe</h1>
-                <h2 class="desc">Principle Software Engineer</h2>
+                <h2 class="desc">Senior Application Security Engineer</h2>
                 <ul class="social list-inline">
-                    <li class="list-inline-item"><a target="_blank" href="https://www.linkedin.com/in/brandonamoe/"><i
-                                class="fab fa-linkedin-in"></i></a></li>
-                    <li class="list-inline-item"><a target="_blank" href="https://github.com/moexx399/"><i
-                                class="fab fa-github-alt"></i></a></li>
+                    <li class="list-inline-item"><a target="_blank" rel="noopener"
+                            href="https://www.linkedin.com/in/brandonamoe/" aria-label="LinkedIn profile"><i
+                                class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+                    <li class="list-inline-item"><a target="_blank" rel="noopener"
+                            href="https://github.com/moexx399/" aria-label="GitHub profile"><i
+                                class="fab fa-github-alt" aria-hidden="true"></i></a></li>
                 </ul>
                 <ul class="list-inline">
                     <li class="list-inline-item"><i class="fas fa-map-marker-alt"></i><span
                             class="sr-only">Location:</span> Minnesota </li>
                     <li class="list-inline-item"><i class="fas fa-envelope"></i><span class="sr-only">Email:</span><a
-                            href="#"> brandon@brandon-moe.com</a></li>
+                            href="mailto:brandon@brandon-moe.com"> brandon@brandon-moe.com</a></li>
                 </ul>
             </div><!--//profile-->
-            <a class="btn btn-cta-primary float-right" onClick="parent.location='mailto:brandon@brandon-moe.com'"
-                color=white;><i class="fas fa-paper-plane"></i>
-                <font color="white">Contact Me</font>
-            </a>
+            <a class="btn btn-cta-primary float-right" href="mailto:brandon@brandon-moe.com"><i
+                    class="fas fa-paper-plane"></i> Contact Me</a>
         </div><!--//container-->
     </header><!--//header-->
 
@@ -61,8 +61,8 @@
                     <div class="section-inner">
                         <h2 class="heading">About Me</h2>
                         <div class="content">
-                            <p>Principle Software Engineer eager to learn and develop professionally. Knowledge in web
-                                development and automation. My goal is to streamline repetitive tasks while giving the
+                            <p>Senior Application Security Engineer eager to learn and develop professionally.
+                                Knowledgeable in web development and automation. My goal is to streamline repetitive tasks while giving the
                                 end user a great experience. Outside of work I enjoy the outdoors, tinkering with my
                                 homelab, and golfing.</p>
 
@@ -75,88 +75,96 @@
                         <h2 class="heading">Work Experience</h2>
                         <div class="content">
                             <div class="item">
-                                <h3 class="title">Principle Security Engineer - <span class="place"><a target="_blank"
+                                <h3 class="title">Senior Application Security Engineer - <span class="place"><a
+                                            target="_blank" rel="noopener" href="https://www.chrobinson.com/">C.H. Robinson</a></span>
+                                    <span class="year">(March 2026 to Present)</span></h3>
+                                <ul>
+                                    <li>Manage HashiCorp Vault.</li>
+                                </ul>
+                            </div><!--//item-->
+                            <div class="item">
+                                <h3 class="title">Principal Security Engineer - <span class="place"><a target="_blank" rel="noopener"
                                             href="https://www.usbank.com/index.html">U.S. Bank</a></span> <span
-                                        class="year">(August 2023 to Present)</span></h3>
+                                        class="year">(August 2023 to March 2026)</span></h3>
                                 <ul>
                                     <li>Drove the HashiCorp Vault initiative, establishing best practices that improved security protocol adherence and created a more resilient infrastructure supporting over 10,000 enterprise users in the organization.</li>
-                                    <li>Enabled Azure Authentication and Database Secrets Engines (PostgreSQL, MySQL, MariaDB, AzureSQL, MSSQL, RDS PostgreSQL) in HashiCorp Vault, implementing self-service on-boarding to streamline secure access management. </li>
+                                    <li>Enabled Azure Authentication and Database Secrets Engines (PostgreSQL, MySQL, MariaDB, Azure SQL, MSSQL, RDS PostgreSQL) in HashiCorp Vault, implementing self-service onboarding to streamline secure access management. </li>
                                     <li>Designed and implemented a scalable solution for mass distribution of internal CA public keys, enabling application teams to automate trust store updates at build and runtime, enhancing security and efficiency.</li>
-                                    <li>Implemented pipeline and IaC for clustered PostgreSQL RDS instance, AWS DocumenetDB, AWS S3, and EKS cluster utilizing Teraform and GitLab CI.</li>
-                                    <li>Converted 21 Kubernetes file base deployment to helm chart deployment with high availability and event driven auto scaling across 3 region based clusters able to handle 1000+ concurrent tasks. </li>
-                                    <li>Migrated 13 CentOS 7 based containers after EOL to Debian decreasing image footprint by 50% while also decreasing CVE's by 97%.</li>
-                                    <li>Created 73 custom API endpoint for engineering teams to integrate with AD, HashiCorp Vault, Cyberark, and Access Management to outsource CRUD operations to platform teams while limiting capabilities and enforce controls as defined by the business.</li>
-                                    <li>Implemented inner source documentation platform with AI chat-bot to distill down vendor documentation while integrating business specific modifications and requirements to enhance customer experience.</li>
-                                    <li>Converted 32,000 untracked HashiCorp Vault policies created over 4 years to a set of standard policies controlled by source code and automatically updated by automation. This decreased policy and permission related incidents from 42% of volume to 0%. </li>
+                                    <li>Implemented pipeline and IaC for a clustered PostgreSQL RDS instance, AWS DocumentDB, AWS S3, and an EKS cluster utilizing Terraform and GitLab CI.</li>
+                                    <li>Converted 21 Kubernetes file-based deployments to Helm chart deployments with high availability and event-driven autoscaling across 3 region-based clusters able to handle 1000+ concurrent tasks. </li>
+                                    <li>Migrated 13 CentOS 7-based containers after EOL to Debian, decreasing image footprint by 50% while also decreasing CVEs by 97%.</li>
+                                    <li>Created 73 custom API endpoints for engineering teams to integrate with AD, HashiCorp Vault, CyberArk, and Access Management to outsource CRUD operations to platform teams while limiting capabilities and enforcing controls as defined by the business.</li>
+                                    <li>Implemented inner source documentation platform with AI chatbot to distill down vendor documentation while integrating business-specific modifications and requirements to enhance customer experience.</li>
+                                    <li>Converted 32,000 untracked HashiCorp Vault policies created over 4 years to a set of standard policies controlled by source code and automatically updated by automation. This decreased policy- and permission-related incidents from 42% of volume to 0%. </li>
                                 </ul>
                                 <h3 class="title">Senior Information Security Engineer - <span class="place"><a
-                                            target="_blank" href="https://www.usbank.com/index.html">U.S.
+                                            target="_blank" rel="noopener" href="https://www.usbank.com/index.html">U.S.
                                             Bank</a></span> <span class="year">(August 2022 to August 2023)</span></h3>
                                 <ul>
-                                    <li>Technical Owner of HashiCorp Vault at US Bank leading direction and feature
+                                    <li>Technical Owner of HashiCorp Vault at U.S. Bank, leading direction and feature
                                         development for all development teams.</li>
-                                    <li>Developed golang desktop application for operations teams to perform critical
-                                        IAM functionality in cloud integrated with HashiCorp Vault.</li>
-                                    <li>Create secret zero agent for On-PREM Linux and Windows VM's to connect to
-                                        Hashicorp Vault.</li>
-                                    <li>Independently complete migration of HashiCorp Vault from Consul backend to Raft
+                                    <li>Developed a Golang desktop application for operations teams to perform critical
+                                        IAM functionality in the cloud, integrated with HashiCorp Vault.</li>
+                                    <li>Created a secret zero agent for on-premises Linux and Windows VMs to connect to
+                                        HashiCorp Vault.</li>
+                                    <li>Independently completed migration of HashiCorp Vault from Consul backend to Raft
                                         backend while upgrading OS from RHEL 7 to RHEL 8. </li>
                                     <li>Introduced automation to enforce IAM policy and standards through detective
                                         controls. </li>
-                                    <li>Created dual local environments for developers utilizing windows, linux, and
-                                        docker architecture. </li>
-                                    <li>Integrated cert-manager to Venafi using HashiCorp Vaults PKI engine. Achieving
+                                    <li>Created dual local environments for developers utilizing Windows, Linux, and
+                                        Docker architecture. </li>
+                                    <li>Integrated cert-manager to Venafi using HashiCorp Vault's PKI engine. Achieving
                                         this for 600+ clusters required automated onboarding of Kubernetes
                                         authentication for Vault cluster, policy provisioning in Venafi, and PKI role
-                                        configuration at cluster buildtime through custom developed API.</li>
-                                    <li>Developed self service onboarding for vault customers for Kubernetes
-                                        authentication workflow in Vault while also providing infrastructure team API
-                                        endpoints for onboarding new Kubernetes clusters at build-time.</li>
+                                        configuration at cluster build time through a custom-developed API.</li>
+                                    <li>Developed self-service onboarding for Vault customers for Kubernetes
+                                        authentication workflow in Vault while also providing the infrastructure team with API
+                                        endpoints for onboarding new Kubernetes clusters at build time.</li>
                                 </ul>
-                                <h3 class="title">Information Security Engineer - <span class="place"><a target="_blank"
+                                <h3 class="title">Information Security Engineer - <span class="place"><a target="_blank" rel="noopener"
                                             href="https://www.usbank.com/index.html">U.S. Bank</a></span> <span
                                         class="year">(January 2021 to August 2022)</span></h3>
                                 <ul>
-                                    <li>Matured Active Directory account provisioning to be self-service increasing
-                                        consistence while decreasing request time form two weeks to five minutes.
+                                    <li>Matured Active Directory account provisioning to be self-service, increasing
+                                        consistency while decreasing request time from two weeks to five minutes.
                                         Integrated Django, Flask, Apache Airflow, HashiCorp Vault, Power Automate, and
                                         Microsoft Teams utilizing Python, RESTful APIs, and LDAP.</li>
                                     <li>Scripted Active Directory data extraction to MSSQL across 8 production domains
                                         to facilitate reporting and better provide visibility into our environment for
                                         audit and remediation efforts. </li>
-                                    <li>Automated reporting for Oracle Identity Manger and SailPoint IdentityIQ through
-                                        Google Cloud Platform's GKE. Enabled operation teams to run 250+ scheduled
-                                        reports saving hundreds of hours monthly. </li>
+                                    <li>Automated reporting for Oracle Identity Manager and SailPoint IdentityIQ through
+                                        Google Cloud Platform's GKE. Enabled operations teams to run 250+ scheduled
+                                        reports, saving hundreds of hours monthly. </li>
                                     <li>Developed a self-service onboarding solution for engineers to integrate
                                         HashiCorp Vault with Kubernetes and GitLab authentication.</li>
                                     <li>Implemented monitoring and cleanup on HashiCorp Vault utilizing Grafana,
                                         Prometheus, Splunk, and Telegraf for time series data collection. Using data and
                                         active queries, modifications were made to HashiCorp Vault to achieve security
                                         goals set by management. </li>
-                                    <li>Lead successful conversion effort from legacy software to Apache Airflow. Doing
-                                        so enabled software to horizontally scale increasing uptime 7% to above 99.9%
+                                    <li>Led successful conversion effort from legacy software to Apache Airflow. Doing
+                                        so enabled the software to horizontally scale, increasing uptime 7% to above 99.9%
                                         while improving runtime of tasks.</li>
                                 </ul>
                                 <h3 class="title">Information Security Engineer Intern - <span class="place"><a
-                                            target="_blank" href="https://www.usbank.com/index.html">U.S.
+                                            target="_blank" rel="noopener" href="https://www.usbank.com/index.html">U.S.
                                             Bank</a></span> <span class="year">(June 2020 to January 2021)</span></h3>
                                 <ul>
-                                    <li>Migrated Docker container formally treated as pets to cattle based containers
+                                    <li>Migrated Docker containers formerly treated as pets to cattle-based containers
                                         with unit testing, vulnerability scanning, code quality scanning, and automated
                                         build processes. This decreased time to production by 95% while also stabilizing
                                         the environment. </li>
-                                    <li>Designed a local environment configuration using Docker to replicated production
-                                        configuration on user's local machines for code development. This enabled
-                                        developer to decrease time to production and enabled better local unit,
+                                    <li>Designed a local environment configuration using Docker to replicate production
+                                        configuration on users' local machines for code development. This enabled
+                                        developers to decrease time to production and enabled better local unit,
                                         application, and integration testing. </li>
                                 </ul>
                             </div><!--//item-->
                             <div class="item">
                                 <h3 class="title">Enterprise DevOps Solutions Engineer Intern - <span class="place"><a
-                                            target="_blank" href="https://www.usbank.com/index.html">U.S.
+                                            target="_blank" rel="noopener" href="https://www.usbank.com/index.html">U.S.
                                             Bank</a></span> <span class="year">(June 2019 to June 2020)</span></h3>
                                 <ul>
-                                    <li>Architected and designed a self-service web based on-boarding service to perform
+                                    <li>Architected and designed a self-service web-based onboarding service to perform
                                         the most common CRUD requests to minimize manual provisioning work required by
                                         admins and optimize end user lifecycle in GitLab, SonarQube, Artifactory,
                                         Jenkins, and Jira.</li>
@@ -172,7 +180,7 @@
                         <div class="content">
                             <div class="item">
                                 <h3 class="title">Field Technical Advisor Assistant - <span class="place"><a
-                                            target="_blank" href="https://www.firstinspires.org/">For Inspiration and
+                                            target="_blank" rel="noopener" href="https://www.firstinspires.org/">For Inspiration and
                                             Recognition of Science and Technology </a></span> <span
                                         class="year">(January 2021 to Present) </span></h3>
                                 <ul>
@@ -181,25 +189,25 @@
                                 </ul>
                             </div><!--//item-->
                             <div class="item">
-                                <h3 class="title">Control System Advisor - <span class="place"><a target="_blank"
+                                <h3 class="title">Control System Advisor - <span class="place"><a target="_blank" rel="noopener"
                                             href="https://www.firstinspires.org/">For Inspiration and Recognition of
                                             Science and Technology </a></span> <span class="year">(January 2018 to
                                         Present) </span></h3>
                                 <ul>
-                                    <li>Assists teams with Robot Control System-related issues. Language include C++,
+                                    <li>Assists teams with Robot Control System-related issues. Languages include C++,
                                         Java, LabVIEW, and Python.</li>
                                 </ul>
                             </div><!--//item-->
                             <div class="item">
                                 <h3 class="title">Beta Tester and Lecturer - LabVIEW FRC - <span class="place"><a
-                                            target="_blank" href="https://www.firstinspires.org/">For Inspiration and
+                                            target="_blank" rel="noopener" href="https://www.firstinspires.org/">For Inspiration and
                                             Recognition of Science and Technology </a></span> <span class="year">(June
                                         2016 to Present) </span></h3>
                                 <ul>
                                     <li>Beta test the software coming out for the next season to find bugs and breaking
                                         changes.</li>
                                     <li>Present lectures to students teaching the fundamentals of robotics programming
-                                        to advance motion techniques.</li>
+                                        to advanced motion techniques.</li>
                                 </ul>
                             </div><!--//item-->
                         </div><!--//content-->
@@ -211,23 +219,23 @@
                         <h2 class="heading">Home Lab</h2>
                         <div class="content">
                             <ul>
-                                <li>Nginx Proxy Manager: Used for traffic routing from cloudflare</li>
-                                <li>Resume Website: HTML, CSS, and JavaScript based site served by Nginx which you are
+                                <li>Nginx Proxy Manager: Used for traffic routing from Cloudflare</li>
+                                <li>Resume Website: HTML, CSS, and JavaScript-based site served by Nginx which you are
                                     currently on!</li>
-                                <li>HomeAssistant: Home automation platform</li>
-                                <li>VaultWarden: RUST based implementation of BitWarden that is self hosted for human
+                                <li>Home Assistant: Home automation platform</li>
+                                <li>Vaultwarden: Rust-based implementation of Bitwarden that is self-hosted for human
                                     credential management</li>
-                                <li>Frigate: NRV software for IP based cameras</li>
-                                <li>PiHole: Network level for ad blocking </li>
-                                <li>TailScale: Self hosted VPN for remote network access</li>
-                                <li>rtlmr2mqtt: Read 990mhz communication (utility information) and broadcast those
-                                    packets to a mqtt broker</li>
-                                <li>K3 cluster: A lightweight implementation of kubernetes which I have clustered over 3
-                                    raspberry pi 5's</li>
+                                <li>Frigate: NVR software for IP-based cameras</li>
+                                <li>Pi-hole: Network-level ad blocking </li>
+                                <li>Tailscale: Self-hosted VPN for remote network access</li>
+                                <li>rtlmr2mqtt: Reads 900 MHz communication (utility information) and broadcasts those
+                                    packets to an MQTT broker</li>
+                                <li>K3s cluster: A lightweight implementation of Kubernetes which I have clustered over 3
+                                    Raspberry Pi 5s</li>
                                 <li>HashiCorp Vault: Credential management application for software</li>
-                                <li>Networking: All networking is done with a layer 2 switch with vlan isolation base on
+                                <li>Networking: All networking is done with a layer 2 switch with VLAN isolation based on
                                     component</li>
-                                <li>TrueNas: Coming Soon!</li>
+                                <li>TrueNAS: Coming Soon!</li>
                             </ul>
                         </div><!--//content-->
                     </div><!--//section-inner-->
@@ -238,11 +246,37 @@
                         <h2 class="heading">Open Source Contributions</h2>
                         <div class="content">
                             <ul>
-                                <li><a target="_blank" href="https://github.com/cpapplefamily/freesy-arena">Freesy
-                                        Arena</a>: A web based application for managing FIRST Robotics Competitions.
-                                </li>
-                                <li><a target="_blank" href="https://github.com/hvac/hvac">HashiCorp Vault Python
-                                        Client</a>: Contributed to the python client for HashiCorp Vault. </li>
+                                <li><a target="_blank" rel="noopener" href="https://github.com/hatchet-dev/hatchet-charts/pull/26">Hatchet Helm charts</a>:
+                                    Added image repository and tag overrides where they were hardcoded.</li>
+                                <li><a target="_blank" rel="noopener" href="https://github.com/vitali87/croft/pull/2952">Croft</a>:
+                                    Added an option to start with the terminal panel hidden.</li>
+                                <li><a target="_blank" rel="noopener" href="https://github.com/hashicorp/vault/pull/32119">HashiCorp Vault</a>:
+                                    CLI health endpoint for cluster validation (open pull request).</li>
+                                <li><a target="_blank" rel="noopener" href="https://github.com/Infisical/cli/pull/564">Infisical CLI</a>:
+                                    <code>infisical kubernetes xray</code>, which maps how secrets flow through a
+                                    namespace (open pull request).</li>
+                            </ul>
+                        </div><!--//content-->
+                    </div><!--//section-inner-->
+                </section><!--//section-->
+
+                <section class="experience section">
+                    <div class="section-inner">
+                        <h2 class="heading">Projects</h2>
+                        <div class="content">
+                            <ul>
+                                <li><a target="_blank" rel="noopener" href="https://github.com/moexx399/vaultui">vaultui</a>:
+                                    A terminal UI for HashiCorp Vault admins.</li>
+                                <li><a target="_blank" rel="noopener" href="https://github.com/moexx399/vaultctx">vaultctx</a>:
+                                    Fast context switching for HashiCorp Vault, like kubectx for Kubernetes.</li>
+                                <li><a target="_blank" rel="noopener" href="https://github.com/moexx399/infi9">infi9</a>:
+                                    A k9s-style terminal UI for Infisical.</li>
+                                <li><a target="_blank" rel="noopener" href="https://github.com/moexx399/ghstat">ghstat</a>:
+                                    GitHub Actions and commit check status for your repos, as a TUI, a CLI summary
+                                    and a tmux badge.</li>
+                                <li><a target="_blank" rel="noopener" href="https://github.com/moexx399/square_impact">square_impact</a>:
+                                    Instant high-speed replays from the Square Omni launch monitor's own
+                                    cameras.</li>
                             </ul>
                         </div><!--//content-->
                     </div><!--//section-inner-->
@@ -255,7 +289,7 @@
                         <h2 class="heading">Skills</h2>
                         <div class="content">
                             <p class="intro">
-                                Skill set includes frontend and backend development. Utilizing common DevOps pipeline
+                                Skill set includes frontend and backend development, utilizing common DevOps pipeline
                                 tools for CI/CD throughout development. </p>
 
                             <div class="skillset">
@@ -263,7 +297,7 @@
                                 <div class="item">
                                     <h3 class="level-title">HashiCorp Vault<span class="level-label"
                                             data-toggle="tooltip" data-placement="left" data-animation="true"
-                                            title="HashiCorp Vault Administration and usage."><i
+                                            title="HashiCorp Vault administration and usage."><i
                                                 class="fas fa-info-circle"></i>Pro</span></h3>
                                     <div class="level-bar">
                                         <div class="level-bar-inner" data-level="95%">
@@ -272,7 +306,7 @@
                                 </div><!--//item-->
 
                                 <div class="item">
-                                    <h3 class="level-title">Python & Airflow / Celery<span class="level-label"
+                                    <h3 class="level-title">Python &amp; Airflow / Celery<span class="level-label"
                                             data-toggle="tooltip" data-placement="left" data-animation="true"
                                             title="Programming in Python."><i class="fas fa-info-circle"></i>Pro</span>
                                     </h3>
@@ -285,7 +319,7 @@
                                 <div class="item">
                                     <h3 class="level-title">Kubernetes<span class="level-label" data-toggle="tooltip"
                                             data-placement="left" data-animation="true"
-                                            title="K8 cli usage, pod management, and deployment."><i
+                                            title="K8s CLI usage, pod management, and deployment."><i
                                                 class="fas fa-info-circle"></i>Pro</span></h3>
                                     <div class="level-bar">
                                         <div class="level-bar-inner" data-level="85%">
@@ -327,8 +361,8 @@
                                 </div><!--//item-->
 
                                 <div class="item">
-                                    <h3 class="level-title">Svelt<span class="level-label" data-toggle="tooltip"
-                                            data-placement="left" data-animation="true" title="Svelt"><i
+                                    <h3 class="level-title">Svelte<span class="level-label" data-toggle="tooltip"
+                                            data-placement="left" data-animation="true" title="Svelte"><i
                                                 class="fas fa-info-circle"></i>Beginner</span></h3>
                                     <div class="level-bar">
                                         <div class="level-bar-inner" data-level="45%">
@@ -351,7 +385,7 @@
                                         class="year">(2016-2020)</span></h4>
                             </div><!--//item-->
                             <div class="item">
-                                <h3 class="title"><i class="fas fa-graduation-cap"></i> Minor Mathmatics</h3>
+                                <h3 class="title"><i class="fas fa-graduation-cap"></i> Minor in Mathematics</h3>
                                 <h4 class="university">University of Minnesota - Duluth <span
                                         class="year">(2016-2020)</span></h4>
                             </div><!--//item-->
@@ -392,8 +426,8 @@
                                         class="title">Norwesco</span></p>
                             </div><!--//item-->
 
-                            <p><a class="more-link" href="https://www.linkedin.com/in/brandonamoe/" target="_blank"><i
-                                        class="fas fa-external-link-alt"></i>More on Linkedin</a></p>
+                            <p><a class="more-link" href="https://www.linkedin.com/in/brandonamoe/" target="_blank" rel="noopener"><i
+                                        class="fas fa-external-link-alt"></i>More on LinkedIn</a></p>
 
                         </div><!--//content-->
                     </div><!--//section-inner-->
@@ -416,7 +450,6 @@
     <script type="text/javascript" src="assets/js/jquery-3.4.1.min.js"></script>
     <script type="text/javascript" src="assets/js/popper.min.js"></script>
     <script type="text/javascript" src="assets/js/bootstrap.min.js"></script>
-    <script type="text/javascript" src="assets/js/jquery.rss.min.js"></script>
     <script type="text/javascript" async src="assets/js/credly.js"></script>
     <!-- custom js -->
     <script type="text/javascript" src="assets/js/main.js"></script>
