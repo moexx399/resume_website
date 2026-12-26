@@ -39,6 +39,10 @@ GitHub Actions builds it, together with the link preview image `assets/images/og
 
 The job compares text only. After a change to the styles alone it passes with the old PDF, so replace the PDF anyway.
 
+## Project screenshots
+
+`assets/images/project-*.png` show the real tools with demo data. The infi9 one is `docs/secrets.png` from its repo. The vaultui and vaultctx ones were taken against local Vault dev servers. They count towards the page size limit below, and the PDF leaves them out. Check a new one for real hostnames, names and tokens before committing it. Cloudflare caches images for hours, so give a changed one a new name.
+
 ## Checks
 
 CI (`.github/workflows/ci.yml`) checks that every local file the page uses exists, that the page has no scripts, inline styles or files from other sites, that its headings are in order and that it stays under 300 KB. It also builds the PDF and checks its length, its reading order and that the committed copy is current.
