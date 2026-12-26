@@ -38,9 +38,10 @@ check() {
     [ "$got" = "$1" ] || fail "$2 returned $got, expected $1"
 }
 check 200 /
-for path in $(grep -oE '(src|href)="assets/[^"]+"' index.html | cut -d'"' -f2 | sort -u); do
+grep -oE '(src|href)="assets/[^"]+"' index.html | cut -d'"' -f2 | sort -u >"$work/assets"
+while read -r path; do
     check 200 "/$path"
-done
+done <"$work/assets"
 for path in /.git/HEAD /.git/config /.gitignore /.dockerignore /.github/workflows/ci.yml \
     /Dockerfile /nginx.conf /rebuild.sh /README.md /assets/scss/styles.scss /assets/.DS_Store /50x.html; do
     check 404 "$path"
