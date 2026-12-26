@@ -1,0 +1,57 @@
+name: pages
+
+# Publishes the site to GitHub Pages. Pull requests only build and check it.
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Everything copied here is public.
+      - name: Collect the site files
+        run: |
+          mkdir _site
+          cp index.html _site/
+          cp -R assets _site/
+          rm -rf _site/assets/scss
+          find _site -type f | sort
+      - name: Check that every local file the page uses is there
+        run: |
+          grep -oE '(href|src)="assets/[^"#?]+' index.html | cut -d'"' -f2 | sort -u > used.txt
+          test -s used.txt
+          while read -r path; do
+            test -f "_site/$path" || { echo "::error::missing $path"; exit 1; }
+          done < used.txt
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
