@@ -1,0 +1,7 @@
+# Ignore everything, then allow only what the Dockerfile copies.
+*
+!index.html
+!nginx.conf
+!assets
+assets/scss
+**/.DS_Store
