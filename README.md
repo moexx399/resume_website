@@ -2,53 +2,43 @@
 
 Website for my personal resume, hosted at https://resume.brandon-moe.com
 
-It is plain HTML, CSS and JavaScript in `index.html` and `assets/`, served by nginx in Docker. There is no build step. `assets/css/styles.css` is the file the page uses; `assets/scss` holds its sources.
+It is plain HTML and CSS in `index.html` and `assets/`. There is no build step and no JavaScript, and the page loads nothing from other sites. The font is [Source Sans 3](https://github.com/adobe-fonts/source-sans) (SIL Open Font License, `assets/fonts/OFL.txt`).
 
 ## Run it locally
 
 ```sh
-docker build -t resume .
-docker run --rm -p 8080:80 resume
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Then open http://localhost:8080. Without Docker, opening `index.html` in a browser also works.
+Then open http://127.0.0.1:8080. Opening `index.html` directly in a browser also works.
 
-Only the files named in the `Dockerfile` go into the image, and everything in it under `/usr/share/nginx/html` is public. A new asset folder needs its own `COPY` line.
+## Publishing
 
-## Deploy
+GitHub Pages hosts the site. Every push to `master` runs `.github/workflows/pages.yml`, which publishes `index.html` and `assets/` and nothing else. To publish a change, merge it to `master`. To publish again without a change, run the `pages` workflow by hand from the Actions tab.
 
-On the server, in the checkout of this repository:
+- Everything under `assets/` is public, so keep other files out of it.
+- Use relative paths such as `assets/css/styles.css`, so the page also works under https://moexx399.github.io/resume_website/.
+- GitHub Pages can't send custom headers. The content security policy is a `<meta>` tag in `index.html`. It blocks scripts, inline styles and anything from another site, so a change that needs one of those must change the policy too.
 
-```sh
-./rebuild.sh
-```
+## PDF resume
 
-It pulls the latest `master`, builds the image, checks the nginx config, and only then replaces the `resume_website` container on port 80. If the pull, the build or the config check fails, it stops and the current site keeps running.
+`assets/Brandon-Moe-Resume.pdf` is `index.html` printed by Chrome with the `@media print` rules in `assets/css/styles.css`, so the page and the PDF always state the same facts. It must stay within two pages.
 
-Cloudflare and browsers can keep old CSS and JavaScript for a while. If the page looks wrong after a deploy, purge the Cloudflare cache and reload.
+GitHub Actions builds it, together with the link preview image `assets/images/og.png` (from `.github/og-image.html`). After changing the page text or the print styles:
 
-### One-time update of the existing server
+1. Push the change to a branch and open a pull request. The `generated` job fails while the committed PDF has different text from the page.
+2. Download that run's artifact and copy the files into place:
 
-The server's checkout has local edits to `index.html` and `rebuild.sh` that were never committed, so `git pull` refuses to run there. Both edits are now replaced by what is in the repository. Run this once, after the pull request that added this section is merged, from inside the checkout:
+   ```sh
+   gh run download RUN_ID -n generated -D /tmp/generated
+   cp /tmp/generated/Brandon-Moe-Resume.pdf assets/
+   cp /tmp/generated/og.png assets/images/
+   ```
 
-```sh
-git status --short
-git diff > ~/resume-local-edits.patch
-git checkout -- index.html rebuild.sh
-git pull --ff-only
-./rebuild.sh
-```
+3. Commit and push. The job should now pass.
 
-`git status --short` should list only `index.html` and `rebuild.sh` as modified (` M`). If it lists other modified files, stop and look at them first. The patch file keeps a copy of the old edits.
-
-Then check that private files are gone. Each line should print `404`:
-
-```sh
-for p in .git/HEAD Dockerfile rebuild.sh README.md; do
-  curl -s -o /dev/null -w "%{http_code} $p\n" "https://resume.brandon-moe.com/$p"
-done
-```
+The job compares text only. After a change to the styles alone it passes with the old PDF, so replace the PDF anyway.
 
 ## Checks
 
-CI (`.github/workflows/ci.yml`) runs `rebuild.sh` against a real Docker daemon and checks the served files, headers and failure handling.
+CI (`.github/workflows/ci.yml`) checks that every local file the page uses exists, that the page has no scripts, inline styles or files from other sites, that its headings are in order and that it stays under 300 KB. It also builds the PDF and checks its length, its reading order and that the committed copy is current.

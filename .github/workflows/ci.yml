@@ -9,15 +9,33 @@ permissions:
   contents: read
 
 jobs:
-  image:
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lint shell scripts
+        run: shellcheck .github/scripts/*.sh
+      - name: Check the page
+        run: python3 .github/scripts/check-page.py
+
+  generated:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0
-      - name: Lint shell scripts
-        run: shellcheck rebuild.sh .github/scripts/check-deploy.sh
-      - name: Deploy with rebuild.sh and check what is served
-        run: .github/scripts/check-deploy.sh
+      - name: Install PDF tools
+        run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils
+      - name: Build the PDF resume and the link preview image
+        run: mkdir generated && .github/scripts/build-generated.sh generated
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: generated
+          path: generated
+          if-no-files-found: error
+      - name: Check the PDF, and that the committed one is up to date
+        run: .github/scripts/check-pdf.sh generated/Brandon-Moe-Resume.pdf assets/Brandon-Moe-Resume.pdf
