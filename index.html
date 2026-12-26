@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Brandon A. Moe | Senior Application Security Engineer</title>
-    <meta name="description" content="Resume of Brandon A. Moe, a Senior Application Security Engineer in Minnesota focused on HashiCorp Vault, identity and secrets automation, and platform engineering.">
+    <meta name="description" content="Resume of Brandon A. Moe, a Senior Application Security Engineer in Minnesota specializing in HashiCorp Vault and secrets automation.">
     <meta name="author" content="Brandon A. Moe">
     <meta name="color-scheme" content="light dark">
     <link rel="canonical" href="https://resume.brandon-moe.com/">
@@ -20,7 +20,7 @@
     <meta property="og:url" content="https://resume.brandon-moe.com/">
     <meta property="og:site_name" content="Brandon A. Moe">
     <meta property="og:title" content="Brandon A. Moe | Senior Application Security Engineer">
-    <meta property="og:description" content="HashiCorp Vault, identity and secrets automation, and platform engineering.">
+    <meta property="og:description" content="HashiCorp Vault, secrets automation, and terminal tools for Vault and Infisical.">
     <meta property="og:image" content="https://resume.brandon-moe.com/assets/images/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -94,7 +94,7 @@
         <main id="main" tabindex="-1">
             <section aria-labelledby="about">
                 <h2 id="about">About Me</h2>
-                <p class="lead">Application security engineer focused on HashiCorp Vault, identity and secrets automation, and platform engineering. At U.S. Bank, I drove the HashiCorp Vault initiative supporting more than 10,000 enterprise users. Outside of work I enjoy the outdoors, tinkering with my homelab, and golfing.</p>
+                <p class="lead">Application security engineer specializing in HashiCorp Vault and secrets automation. I manage Vault at C.H. Robinson. Before that, at U.S. Bank, I was technical owner of Vault and drove an initiative supporting more than 10,000 enterprise users. I also build terminal tools for Vault and Infisical. Outside of work I enjoy the outdoors, my homelab and golf.</p>
             </section>
 
             <section aria-labelledby="experience">
@@ -164,12 +164,18 @@
 
             <section aria-labelledby="projects">
                 <h2 id="projects">Projects</h2>
-                <ul class="entries">
-                    <li><a href="https://github.com/moexx399/vaultui">vaultui</a>: a terminal UI for HashiCorp Vault admins.</li>
-                    <li><a href="https://github.com/moexx399/vaultctx">vaultctx</a>: fast context switching for HashiCorp Vault, like kubectx for Kubernetes.</li>
-                    <li><a href="https://github.com/moexx399/infi9">infi9</a>: a k9s-style terminal UI for Infisical.</li>
-                    <li><a href="https://github.com/moexx399/ghstat">ghstat</a>: GitHub Actions and commit check status for your repos, as a TUI, a CLI summary and a tmux badge.</li>
-                    <li><a href="https://github.com/moexx399/square_impact">square_impact</a>: instant high-speed replays from the Square Omni golf launch monitor’s own cameras.</li>
+                <ul class="entries projects">
+                    <li><a href="https://github.com/moexx399/vaultui">vaultui</a>: a read-only terminal UI for HashiCorp Vault admins. It shows which paths a user’s group policies declare, which identity belongs to a component, and the replication status of every cluster.
+                        <a class="shot" href="assets/images/project-vaultui.png"><img src="assets/images/project-vaultui.png" alt="vaultui listing the Vault paths that a demo user’s group policies declare, filtered by “app”, with the rule for transit/encrypt/app shown below" width="1720" height="1300" loading="lazy"></a>
+                    </li>
+                    <li><a href="https://github.com/moexx399/vaultctx">vaultctx</a>: switches between HashiCorp Vault servers with one command, like kubectx for Kubernetes. It sets the address, namespace, TLS settings and token together, and caches each token so switching back needs no new login until it expires.
+                        <a class="shot" href="assets/images/project-vaultctx.png"><img src="assets/images/project-vaultctx.png" alt="Terminal session in which vaultctx lists the contexts dev and prod, logs in to prod, shows its status, runs one command against dev and switches back" width="1720" height="880" loading="lazy"></a>
+                    </li>
+                    <li><a href="https://github.com/moexx399/infi9">infi9</a>: a k9s-style terminal UI for Infisical, for browsing secrets, certificates and privileged access without leaving the terminal. Secret values stay hidden until you ask for one.
+                        <a class="shot" href="assets/images/project-infi9.png"><img src="assets/images/project-infi9.png" alt="infi9 showing the secrets of a demo project’s dev environment with every value masked, and its key shortcuts at the top" width="1364" height="720" loading="lazy"></a>
+                    </li>
+                    <li><a href="https://github.com/moexx399/ghstat">ghstat</a>: shows the latest GitHub Actions runs and commit checks of many repos in one view, as a TUI, a CLI summary or a tmux badge.</li>
+                    <li><a href="https://github.com/moexx399/square_impact">square_impact</a>: the Square Omni golf launch monitor films every shot at about 500 fps but never shows the footage. This tool reads the frames around impact over USB and plays them as a slow-motion replay, in a desktop viewer or an OBS overlay.</li>
                 </ul>
             </section>
 

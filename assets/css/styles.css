@@ -259,6 +259,24 @@ article li::marker {
     font-weight: 600;
 }
 
+.projects {
+    gap: 1.5rem;
+}
+
+/* Screenshots link to the full-size file, for reading them on a phone. */
+.shot {
+    display: block;
+    margin-top: 0.6rem;
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
 code {
     font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
     font-size: 0.88em;
@@ -345,6 +363,7 @@ footer {
     .photo,
     .actions,
     .contact svg,
+    .shot,
     footer {
         display: none;
     }
