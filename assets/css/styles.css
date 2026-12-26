@@ -296,9 +296,13 @@ figcaption {
     color: var(--muted);
 }
 
-main figure {
+figure {
     padding-left: 1.15rem;
     border-left: 3px solid var(--line);
+}
+
+figure + figure {
+    margin-top: 1.75rem;
 }
 
 footer {
@@ -430,7 +434,8 @@ footer {
     }
 
     article + article,
-    p + article {
+    p + article,
+    figure + figure {
         margin-top: 3pt;
     }
 
