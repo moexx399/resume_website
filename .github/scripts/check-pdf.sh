@@ -6,7 +6,7 @@ set -euo pipefail
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
 echo "== text of the built PDF"
-pdftotext "$1" - | tee built.txt
+pdftotext -nopgbrk "$1" - | tee built.txt
 
 pages=$(pdfinfo "$1" | awk '/^Pages:/ {print $2}')
 echo "== $pages pages"
@@ -22,7 +22,8 @@ done < <(grep -oP '<h2[^>]*>\K[^<]+' index.html)
 grep -qF 'brandon@brandon-moe.com' built.txt || fail "no email address in the PDF text"
 
 [ -f "$2" ] || fail "$2 is missing: commit the one from this run's \"generated\" artifact"
-pdftotext "$2" committed.txt
-diff committed.txt built.txt ||
+# Compare words, not lines: another Chrome version may wrap lines differently.
+pdftotext -nopgbrk "$2" committed.txt
+diff <(tr -s '[:space:]' '\n' <committed.txt) <(tr -s '[:space:]' '\n' <built.txt) ||
     fail "$2 is out of date: replace it with the one from this run's \"generated\" artifact"
 echo "The committed PDF matches the page"
