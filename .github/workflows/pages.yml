@@ -26,6 +26,10 @@ jobs:
           cp index.html _site/
           cp -R assets _site/
           rm -rf _site/assets/scss
+          # Cloudflare caches CSS for hours. A new address per publish keeps an
+          # old stylesheet from being used with a new page.
+          sed -i "s|href=\"assets/css/styles.css\"|href=\"assets/css/styles.css?v=${GITHUB_SHA::12}\"|" _site/index.html
+          grep -qF "styles.css?v=${GITHUB_SHA::12}" _site/index.html
           find _site -type f | sort
       - name: Check that every local file the page uses is there
         run: |
